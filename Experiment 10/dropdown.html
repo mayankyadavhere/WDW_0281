@@ -15,12 +15,12 @@
             font-family: "Times New Roman", serif;
         }
 
-        /* Mobile-first: everything stacked */
+        /* Phone and tablet: logo, menu icon and actions in one row */
         .navbar {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: space-between;
             align-items: center;
-            gap: 0.8rem;
             background-color: #222;
             color: white;
             padding: 1rem;
@@ -31,16 +31,26 @@
             font-weight: bold;
         }
 
-        .links,
+        .menu-toggle {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .menu-icon {
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .menu-toggle:focus-visible + .menu-icon {
+            outline: 2px solid white;
+        }
+
         .actions {
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
             gap: 1.5rem;
         }
 
         .navbar a {
-            display: inline-block;
             color: white;
             text-decoration: none;
         }
@@ -49,15 +59,38 @@
             font-weight: bold;
         }
 
-        main {
-            display: block;
+        /* Dropdown is hidden until the icon is clicked */
+        .links {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            order: 1;
+            width: calc(100% + 2rem);
+            margin: 1rem -1rem -1rem;
+            padding: 1.5rem;
+            background-color: #333;
         }
 
-        /* Larger screens: one row */
-        @media (min-width: 769px) {
-            .navbar {
+        .menu-toggle:checked ~ .links {
+            display: flex;
+        }
+
+        /* Desktop: links in the same row, no menu icon */
+        @media (min-width: 1025px) {
+            .menu-toggle,
+            .menu-icon {
+                display: none;
+            }
+
+            .links {
+                display: flex;
                 flex-direction: row;
-                justify-content: space-between;
+                order: 0;
+                width: auto;
+                margin: 0;
+                padding: 0;
+                background-color: transparent;
             }
         }
     </style>
@@ -66,6 +99,9 @@
 
     <nav class="navbar">
         <div class="logo">ShopEase</div>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
 
         <div class="links">
             <a href="#Home">Home</a>
@@ -85,6 +121,5 @@
         <h2>Welcome to ShopEase!</h2>
         <p>Your one-stop destination for all shopping needs.</p>
     </main>
-    </body>
-    </html>
-    
+</body>
+</html>
